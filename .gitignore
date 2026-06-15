@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SpecKit Companion extension
+.specify/companion.yml
+
+# App Data
+data/
