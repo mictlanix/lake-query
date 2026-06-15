@@ -1,0 +1,20 @@
+# Lake Query configuration
+# Add your Delta Lake tables below.
+# Paths can be absolute or relative to this config file.
+
+port: 8099
+row_limit: 5000
+
+tables:
+  - name: example
+    path: ./data/example
+    description: example table
+
+# Uncomment and edit to add more tables:
+# - name: orders
+#   path: /data/delta/orders
+#   description: Customer orders
+
+# - name: events
+#   path: /data/delta/events
+#   description: Analytics events

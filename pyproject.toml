@@ -1,0 +1,27 @@
+[project]
+name = "lake-query"
+version = "0.1.0"
+description = "Delta Lake SQL query UI"
+authors = [
+    { name = "Eddy Zavaleta", email = "eddy@mictlanix.com" },
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "duckdb>=0.10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+seed = [
+    "deltalake>=0.16.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.0",
+]
+
+[project.scripts]
+lake-query = "app:app"
+
+[dependency-groups]
+dev = []
