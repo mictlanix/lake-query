@@ -32,20 +32,41 @@
       </div>
 
       <div class="header-center">
-        <div id="query-tabs">
-          <button class="tab active" data-idx="0">Query 1</button>
-          <button class="tab-new" id="new-tab-btn" title="New tab">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
+        <div id="query-tabs-wrap">
+          <div id="query-tabs">
+            <button class="tab active" data-idx="0">Query 1</button>
+          </div>
         </div>
+        <button class="tab-new" id="new-tab-btn" title="New tab">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
       </div>
 
       <div class="header-right">
+        <button id="readonly-toggle" class="readonly-toggle" title="Read-only guardrail">
+          <span class="readonly-label">Read-only</span>
+          <span class="readonly-knob">
+            <svg class="readonly-check" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </button>
         <span id="conn-dot" class="conn-dot" title="Connecting…"></span>
+        <button id="open-btn" class="icon-btn" title="Open script… (Ctrl+O)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.5l1.5 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        </button>
+        <button id="save-btn" class="icon-btn" title="Save (Ctrl+S)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
+        <button id="save-as-btn" class="icon-btn" title="Save As… (Ctrl+Shift+S)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 12 8"/></svg>
+        </button>
+        <button id="cancel-btn" class="btn-cancel" title="Cancel query (Esc)" disabled>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          Cancel
+        </button>
         <button id="run-btn" class="btn-run" title="Run query (Ctrl+Enter)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Run
-          <kbd>⌃↵</kbd>
+          <span>Run</span>
+          <kbd id="run-kbd">⌃↵</kbd>
         </button>
       </div>
     </header>
@@ -57,13 +78,18 @@
       <aside id="sidebar">
         <div class="sidebar-head">
           <span class="sidebar-label">Tables</span>
-          <button id="refresh-btn" class="icon-btn" title="Refresh tables">
+          <span id="table-count" class="table-count"></span>
+          <button id="refresh-btn" class="icon-btn" title="Rescan lake &amp; refresh tables">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <polyline points="23 4 23 10 17 10"/>
               <polyline points="1 20 1 14 7 14"/>
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
             </svg>
           </button>
+        </div>
+        <div class="sidebar-search">
+          <svg class="sidebar-search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="table-search" class="sidebar-search-input" type="text" placeholder="Filter tables…" spellcheck="false" autocomplete="off">
         </div>
         <div id="table-list">
           <div class="sidebar-placeholder">Loading…</div>
@@ -116,6 +142,30 @@
       </div><!-- /workspace -->
     </div><!-- /body -->
   </div><!-- /app -->
+
+  <!-- ── Save As modal ────────────────────────────────────────── -->
+  <div id="saveas-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-title">Save As…</div>
+      <input id="saveas-input" class="modal-input" type="text" spellcheck="false" autocomplete="off">
+      <div id="saveas-suggestions" class="modal-suggestions"></div>
+      <div class="modal-actions">
+        <button id="saveas-cancel" class="modal-btn">Cancel</button>
+        <button id="saveas-confirm" class="modal-btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Open script modal ────────────────────────────────────── -->
+  <div id="open-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-title">Open Script</div>
+      <div id="open-list" class="modal-suggestions open-list"></div>
+      <div class="modal-actions">
+        <button id="open-cancel" class="modal-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="/app.js"></script>
 </body>
