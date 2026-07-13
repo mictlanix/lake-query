@@ -222,3 +222,6 @@ __marimo__/
 
 # App Data
 data/
+
+# User query scripts (local scratch, not versioned)
+sql-scripts/

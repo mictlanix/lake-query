@@ -246,7 +246,7 @@ seed = [
 [package.metadata]
 requires-dist = [
     { name = "deltalake", marker = "extra == 'seed'", specifier = ">=0.16.0" },
-    { name = "duckdb", specifier = ">=0.10.0" },
+    { name = "duckdb", specifier = ">=0.10.3" },
     { name = "fastapi", specifier = ">=0.104.0" },
     { name = "pandas", marker = "extra == 'seed'", specifier = ">=2.0.0" },
     { name = "pyarrow", marker = "extra == 'seed'", specifier = ">=14.0.0" },
